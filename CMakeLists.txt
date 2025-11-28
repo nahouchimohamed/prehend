@@ -1,0 +1,34 @@
+﻿cmake_minimum_required(VERSION 3.16)
+project(prehend VERSION 0.0.1 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+option(PREHEND_SANITIZE "Build with AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
+
+add_library(prehend_core
+  src/version.cpp
+)
+add_library(prehend::core ALIAS prehend_core)
+target_include_directories(prehend_core
+  PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
+    $<INSTALL_INTERFACE:include>
+)
+target_compile_options(prehend_core PRIVATE -Wall -Wextra -Wpedantic)
+
+if(PREHEND_SANITIZE)
+  target_compile_options(prehend_core PUBLIC -fsanitize=address,undefined -fno-omit-frame-pointer)
+  target_link_options(prehend_core PUBLIC -fsanitize=address,undefined)
+endif()
+
+enable_testing()
+add_executable(prehend_tests
+  tests/main.cpp
+  tests/test_smoke.cpp
+)
+target_include_directories(prehend_tests PRIVATE third_party)
+target_link_libraries(prehend_tests PRIVATE prehend_core)
+target_compile_options(prehend_tests PRIVATE -Wall -Wextra -Wpedantic)
+add_test(NAME prehend_tests COMMAND prehend_tests)
