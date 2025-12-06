@@ -7,13 +7,16 @@ namespace math {
 
 inline constexpr double kPi = 3.14159265358979323846;
 
+/** Map ``a`` into (-pi, pi]. */
 inline double wrap_pi(double a) {
   const double two_pi = 2.0 * kPi;
-  a = std::fmod(a + kPi, two_pi);
-  if (a < 0.0) {
+  a = std::fmod(a, two_pi);
+  if (a <= -kPi) {
     a += two_pi;
+  } else if (a > kPi) {
+    a -= two_pi;
   }
-  return a - kPi;
+  return a;
 }
 
 inline double clamp(double v, double lo, double hi) {
