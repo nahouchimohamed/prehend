@@ -15,7 +15,7 @@ using prehend::math::wrap_pi;
 TEST_CASE("wrap_pi maps every angle into (-pi, pi]") {
   CHECK(wrap_pi(0.0) == doctest::Approx(0.0));
   CHECK(wrap_pi(kPi) == doctest::Approx(kPi));
-  CHECK(wrap_pi(-kPi) == doctest::Approx(-kPi).epsilon(1e-12));
+  CHECK(wrap_pi(-kPi) == doctest::Approx(kPi));  // -pi and +pi are the same angle
   CHECK(wrap_pi(3.0 * kPi) == doctest::Approx(kPi));
   CHECK(wrap_pi(-3.0 * kPi / 2.0) == doctest::Approx(kPi / 2.0));
 }
