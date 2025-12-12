@@ -28,6 +28,7 @@ add_executable(prehend_tests
   tests/main.cpp
   tests/test_smoke.cpp
   tests/test_math.cpp
+  tests/test_kinematics_fk.cpp
 )
 target_include_directories(prehend_tests PRIVATE third_party)
 target_link_libraries(prehend_tests PRIVATE prehend_core)
