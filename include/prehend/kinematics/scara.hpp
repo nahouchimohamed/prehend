@@ -1,10 +1,11 @@
-﻿#pragma once
+#pragma once
 
 #include "prehend/math/math.hpp"
 
 #include <array>
 #include <cmath>
 #include <optional>
+#include <vector>
 
 namespace prehend {
 namespace kinematics {
@@ -96,6 +97,33 @@ struct ReachSample {
   double w_left = 0.0;
   double w_right = 0.0;
 };
+
+
+inline std::vector<ReachSample> sample_reachability(double step_m = 0.01, const ArmLengths& L = {},
+                                                    const JointLimits& lim = {}) {
+  std::vector<ReachSample> out;
+  const double r_max = L.l1 + L.l2 + step_m;
+  for (double x = -r_max; x <= r_max + 0.5 * step_m; x += step_m) {
+    for (double y = -r_max; y <= r_max + 0.5 * step_m; y += step_m) {
+      ReachSample s;
+      s.x = x;
+      s.y = y;
+      const Pose p{x, y, 0.0, 0.0};
+      if (const auto left = ik(p, Elbow::Left, L, lim)) {
+        s.left_ok = true;
+        s.w_left = manipulability(*left, L);
+      }
+      if (const auto right = ik(p, Elbow::Right, L, lim)) {
+        s.right_ok = true;
+        s.w_right = manipulability(*right, L);
+      }
+      if (s.left_ok || s.right_ok) {
+        out.push_back(s);
+      }
+    }
+  }
+  return out;
+}
 
 }  // namespace kinematics
 }  // namespace prehend
