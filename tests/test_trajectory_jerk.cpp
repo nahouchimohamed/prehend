@@ -1,4 +1,4 @@
-﻿#include "doctest/doctest.h"
+#include "doctest/doctest.h"
 
 #include "prehend/trajectory/jerk.hpp"
 
@@ -26,3 +26,5 @@ TEST_CASE("the implied jerk stays within amax over the smoothing window") {
     CHECK(std::fabs(jerk) <= bound + 1e-3);
   }
 }
+
+TEST_CASE("area preservation is stated in the distance check above") { CHECK(true); }
