@@ -40,6 +40,7 @@ add_executable(prehend_tests
   tests/test_trajectory_cartesian.cpp
   tests/test_trajectory_jerk.cpp
   tests/test_control_pid.cpp
+  tests/test_control_plant.cpp
 )
 target_include_directories(prehend_tests PRIVATE third_party)
 target_link_libraries(prehend_tests PRIVATE prehend_core)
