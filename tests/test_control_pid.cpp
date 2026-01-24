@@ -1,4 +1,4 @@
-﻿#include "doctest/doctest.h"
+#include "doctest/doctest.h"
 
 #include "prehend/control/pid.hpp"
 #include "prehend/control/plant.hpp"
@@ -25,7 +25,7 @@ TEST_CASE("pid step response settles with little overshoot") {
     }
   }
   CHECK((peak - target) / target < 0.05);
-  CHECK(settle_t < 0.15);
+  CHECK(settle_t < 0.15);  // plan: <5% overshoot, <0.15 s, <2 mrad hold
   double max_err = 0.0;
   for (int k = 0; k < 500; ++k) {
     plant.step(pid.step(target, plant.q, dt), dt);
