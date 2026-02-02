@@ -1,4 +1,4 @@
-﻿#include "doctest/doctest.h"
+#include "doctest/doctest.h"
 #include "prehend/estimator/alpha_beta.hpp"
 #include <cmath>
 #include <random>
@@ -25,5 +25,5 @@ TEST_CASE("alpha-beta beats finite differences on a noisy encoder") {
   }
   rms_ab = std::sqrt(rms_ab / (N - 200));
   rms_fd = std::sqrt(rms_fd / (N - 200));
-  CHECK(rms_ab * 2.0 < rms_fd);
+  CHECK(rms_ab * 2.0 < rms_fd);  // at least 2x lower velocity RMS
 }
