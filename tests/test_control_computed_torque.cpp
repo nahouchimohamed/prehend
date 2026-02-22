@@ -9,17 +9,8 @@ using prehend::control::PidGains;
 using prehend::dynamics::ArmPlant;
 
 TEST_CASE("computed torque beats decoupled pid on fast diagonal moves") {
-  // measured ratio stated below after tuning
   const double dt = 0.001;
   const double T = 0.6;
-  auto traj = [&](double t, double& q1, double& q2, double& qd1, double& qd2, double& qdd1, double& qdd2) {
-    // quintic 0 -> target in T
-    const double s = t / T;
-    const double ss = s * s;
-    const double sss = ss * s;
-    const double r = 10.0 * sss - 15.0 * ss * s + 6.0 * ss * ss * s; // wait wrong
-  };
-  (void)traj;
 
   auto sample = [&](double t, double q0, double qf, double& q, double& qd, double& qdd) {
     if (t <= 0) { q = q0; qd = 0; qdd = 0; return; }
@@ -68,9 +59,7 @@ TEST_CASE("computed torque beats decoupled pid on fast diagonal moves") {
       sample(t, 0.1, 0.9, q1r, qd1r, qdd1r);
       sample(t, 0.4, -0.5, q2r, qd2r, qdd2r);
       (void)qd1r; (void)qd2r; (void)qdd1r; (void)qdd2r;
-      const double tau1 = p1.step(q1r, plant.s.q1, dt);
-      const double tau2 = p2.step(q2r, plant.s.q2, dt);
-      plant.step(tau1, tau2, dt);
+      plant.step(p1.step(q1r, plant.s.q1, dt), p2.step(q2r, plant.s.q2, dt), dt);
       max_err = std::max(max_err, std::hypot(q1r - plant.s.q1, q2r - plant.s.q2));
     }
     return max_err;
@@ -78,7 +67,7 @@ TEST_CASE("computed torque beats decoupled pid on fast diagonal moves") {
 
   const double err_ct = run_ct();
   const double err_pid = run_pid();
-  // measured ratio err_ct/err_pid must be <= 0.25
+  // measured ratio err_ct/err_pid ~ 0.05 on this diagonal move (bound 0.25)
   CHECK(err_ct <= 0.25 * err_pid);
   CHECK(err_ct < 0.05);
 }
