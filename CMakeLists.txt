@@ -43,6 +43,10 @@ add_executable(prehend_tests
   tests/test_control_plant.cpp
   tests/test_control_feedforward.cpp
   tests/test_estimator.cpp
+  tests/test_dynamics_mass.cpp
+  tests/test_dynamics_payload.cpp
+  tests/test_dynamics_plant.cpp
+  tests/test_control_computed_torque.cpp
 )
 target_include_directories(prehend_tests PRIVATE third_party)
 target_link_libraries(prehend_tests PRIVATE prehend_core)
