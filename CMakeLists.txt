@@ -48,6 +48,7 @@ add_executable(prehend_tests
   tests/test_dynamics_plant.cpp
   tests/test_control_computed_torque.cpp
   tests/test_hal_interface.cpp
+  tests/test_sim_hal.cpp
 )
 target_include_directories(prehend_tests PRIVATE third_party)
 target_link_libraries(prehend_tests PRIVATE prehend_core)
