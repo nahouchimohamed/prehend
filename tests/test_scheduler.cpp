@@ -1,4 +1,4 @@
-﻿#include "doctest/doctest.h"
+#include "doctest/doctest.h"
 #include "prehend/scheduler/cyclic.hpp"
 using prehend::scheduler::CyclicExecutive;
 using prehend::scheduler::ManualClock;
@@ -23,7 +23,7 @@ TEST_CASE("overrun detection and jitter statistics") {
   // force a large overrun: jump past deadline by 20% of period
   clock.t = exec.next_ns + 200'000;
   exec.wait_next();
-  CHECK(exec.overruns >= 1);
+  CHECK(exec.overruns >= 1);  // late by more than 10% of period
   CHECK(exec.max_jitter_ns > 0.0);
   CHECK(exec.mean_jitter_ns() > 0.0);
 }
