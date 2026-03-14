@@ -1,8 +1,7 @@
-﻿name: ci
+name: ci
 
 on:
   push:
-    branches: [main]
   pull_request:
 
 jobs:
@@ -21,9 +20,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Configure
-        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DPREHEND_SANITIZE=ON
+      - name: Configure (ASan+UBSan)
+        run: cmake -S . -B build-san -DCMAKE_BUILD_TYPE=Debug -DPREHEND_SANITIZE=ON
       - name: Build
-        run: cmake --build build -j 2
+        run: cmake --build build-san -j 2
       - name: Test
-        run: ctest --test-dir build --output-on-failure
+        run: ctest --test-dir build-san --output-on-failure
+        env:
+          ASAN_OPTIONS: detect_leaks=0

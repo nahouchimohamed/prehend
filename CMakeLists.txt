@@ -55,4 +55,8 @@ add_executable(prehend_tests
 target_include_directories(prehend_tests PRIVATE third_party)
 target_link_libraries(prehend_tests PRIVATE prehend_core)
 target_compile_options(prehend_tests PRIVATE -Wall -Wextra -Wpedantic)
+if(PREHEND_SANITIZE)
+  target_compile_options(prehend_tests PUBLIC -fsanitize=address,undefined -fno-omit-frame-pointer)
+  target_link_options(prehend_tests PUBLIC -fsanitize=address,undefined)
+endif()
 add_test(NAME prehend_tests COMMAND prehend_tests)
