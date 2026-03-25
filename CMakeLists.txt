@@ -53,6 +53,7 @@ add_executable(prehend_tests
   tests/test_scheduler.cpp
   tests/test_config_validate.cpp
   tests/test_catalog.cpp
+  tests/test_catalog_reject.cpp
 )
 target_include_directories(prehend_tests PRIVATE third_party)
 target_link_libraries(prehend_tests PRIVATE prehend_core)
