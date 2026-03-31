@@ -1,4 +1,4 @@
-﻿#pragma once
+#pragma once
 
 #include "prehend/catalog/catalog.hpp"
 #include "prehend/sim_hal/sim_hal.hpp"
@@ -24,7 +24,7 @@ struct GraspSequencer {
   double approach_z_m = 0.15;
   double pick_z_m = 0.02;
   double engage_timeout_s = 0.4;
-  double offset_mm = 2.0;
+  double offset_mm = 2.0;  // shift the pick point along item yaw on retry
   double yaw_rad = 0.0;
 
   GraspResult run(sim_hal::SimHal& sim, double pick_x_mm, double pick_y_mm) {
