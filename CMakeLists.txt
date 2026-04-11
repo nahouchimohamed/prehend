@@ -58,6 +58,7 @@ add_executable(prehend_tests
   tests/test_tool_retry.cpp
   tests/test_vision_filter.cpp
   tests/test_vision_calib.cpp
+  tests/test_vision_calib_noise.cpp
 )
 target_include_directories(prehend_tests PRIVATE third_party)
 target_link_libraries(prehend_tests PRIVATE prehend_core)
