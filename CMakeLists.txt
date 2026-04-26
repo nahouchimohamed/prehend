@@ -62,6 +62,7 @@ add_executable(prehend_tests
   tests/test_tool_tcp.cpp
   tests/test_tool_tcp_recover.cpp
   tests/test_safety_limits.cpp
+  tests/test_safety_stops.cpp
 )
 target_include_directories(prehend_tests PRIVATE third_party)
 target_link_libraries(prehend_tests PRIVATE prehend_core)
