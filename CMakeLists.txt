@@ -65,6 +65,7 @@ add_executable(prehend_tests
   tests/test_safety_stops.cpp
   tests/test_alarms.cpp
   tests/test_cell_fsm.cpp
+  tests/test_cell_curtain.cpp
 )
 target_include_directories(prehend_tests PRIVATE third_party)
 target_link_libraries(prehend_tests PRIVATE prehend_core)
