@@ -67,6 +67,7 @@ add_executable(prehend_tests
   tests/test_cell_fsm.cpp
   tests/test_cell_curtain.cpp
   tests/test_cell_homing.cpp
+  tests/test_cell_cycle.cpp
 )
 target_include_directories(prehend_tests PRIVATE third_party)
 target_link_libraries(prehend_tests PRIVATE prehend_core)
