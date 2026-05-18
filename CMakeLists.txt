@@ -70,6 +70,7 @@ add_executable(prehend_tests
   tests/test_cell_cycle.cpp
   tests/test_cell_shelf.cpp
   tests/test_cell_job.cpp
+  tests/test_cell_recovery.cpp
 )
 target_include_directories(prehend_tests PRIVATE third_party)
 target_link_libraries(prehend_tests PRIVATE prehend_core)
