@@ -1,0 +1,9 @@
+{
+  "job_id": "restock_demo",
+  "shelf": {"origin_mm": [400, 200, 150], "pitch_mm": [80, 100], "rows": 2, "cols": 3},
+  "detections": [
+    {"item": "pet_500", "x_mm": 100, "y_mm": 50, "yaw_deg": 0, "confidence": 0.95},
+    {"item": "onigiri", "x_mm": 140, "y_mm": 55, "yaw_deg": 10, "confidence": 0.9},
+    {"item": "can_coffee_185", "x_mm": 180, "y_mm": 48, "yaw_deg": -5, "confidence": 0.92}
+  ]
+}

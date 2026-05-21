@@ -52,6 +52,7 @@ struct GraspSequencer {
           }
         }
       } else {
+        sim.closed_grip_mm = item.pinch_width_mm;
         sim.write_digital({false, true});
         for (int k = 0; k < int(engage_timeout_s * 1000); ++k) {
           sim.step(0.001);
