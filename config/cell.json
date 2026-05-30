@@ -1,0 +1,10 @@
+{
+  "l1": 0.325,
+  "l2": 0.275,
+  "recovery": {
+    "E2001": "skip_item",
+    "E1003": "skip_item",
+    "E2002": "retry:2",
+    "E4001": "abort_job"
+  }
+}

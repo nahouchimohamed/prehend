@@ -1,4 +1,4 @@
-﻿#pragma once
+#pragma once
 
 #include "prehend/dynamics/arm_plant.hpp"
 #include "prehend/dynamics/planar.hpp"
@@ -30,6 +30,7 @@ struct SimHal final : hal::Hal {
   hal::DigitalOut dout{};
   bool inject_bad_seal = false;
   bool inject_missed_part = false;
+  double closed_grip_mm = 40.0;
   SimConfig cfg;
   std::mt19937 rng;
   std::normal_distribution<double> noise;
@@ -77,7 +78,7 @@ struct SimHal final : hal::Hal {
     } else {
       a.vacuum_kpa = 0.0;
     }
-    a.grip_width_mm = dout.grip_close ? 40.0 : 80.0;
+    a.grip_width_mm = dout.grip_close ? closed_grip_mm : 80.0;
     a.proximity_mm = proximity_mm_;
     return a;
   }
