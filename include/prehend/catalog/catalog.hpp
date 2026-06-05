@@ -26,18 +26,17 @@ struct Item {
 };
 
 inline std::vector<config::Field> item_fields(const std::string& base) {
-  using config::FieldType;
   return {
-      {base + "/id", FieldType::String, true},
-      {base + "/grip", FieldType::String, true, 0, 0, false, {"vacuum", "pinch"}},
-      {base + "/mass_kg", FieldType::Number, true, 0.0, 20.0, true},
-      {base + "/height_mm", FieldType::Number, true, 1.0, 500.0, true},
-      {base + "/width_mm", FieldType::Number, true, 1.0, 500.0, true},
-      {base + "/vacuum_threshold_kpa", FieldType::Number, false},
-      {base + "/pinch_width_mm", FieldType::Number, false},
-      {base + "/speed_scale", FieldType::Number, false, 0.05, 1.0, true},
-      {base + "/max_attempts", FieldType::Number, false, 1, 10, true},
-      {base + "/fragile", FieldType::Bool, false},
+      config::Field::string(base + "/id"),
+      config::Field::string(base + "/grip", true, {"vacuum", "pinch"}),
+      config::Field::number(base + "/mass_kg", true, true, 0.0, 20.0),
+      config::Field::number(base + "/height_mm", true, true, 1.0, 500.0),
+      config::Field::number(base + "/width_mm", true, true, 1.0, 500.0),
+      config::Field::number(base + "/vacuum_threshold_kpa", false),
+      config::Field::number(base + "/pinch_width_mm", false),
+      config::Field::number(base + "/speed_scale", false, true, 0.05, 1.0),
+      config::Field::number(base + "/max_attempts", false, true, 1, 10),
+      config::Field::boolean(base + "/fragile", false),
   };
 }
 

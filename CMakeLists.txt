@@ -84,3 +84,30 @@ if(PREHEND_SANITIZE)
   target_link_options(prehend_tests PUBLIC -fsanitize=address,undefined)
 endif()
 add_test(NAME prehend_tests COMMAND prehend_tests)
+
+add_executable(prehend_cli apps/prehend_cli.cpp)
+target_include_directories(prehend_cli PRIVATE third_party)
+target_link_libraries(prehend_cli PRIVATE prehend_core)
+target_compile_options(prehend_cli PRIVATE -Wall -Wextra -Wpedantic)
+
+include(GNUInstallDirs)
+install(TARGETS prehend_core prehend_cli
+  EXPORT PrehendTargets
+  RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+  LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+  ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+)
+install(DIRECTORY include/prehend DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+install(EXPORT PrehendTargets FILE PrehendTargets.cmake NAMESPACE prehend:: DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/Prehend)
+include(CMakePackageConfigHelpers)
+write_basic_package_version_file(
+  "${CMAKE_CURRENT_BINARY_DIR}/PrehendConfigVersion.cmake"
+  VERSION ${PROJECT_VERSION}
+  COMPATIBILITY SameMajorVersion
+)
+file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/PrehendConfig.cmake" "include(\"${CMAKE_CURRENT_LIST_DIR}/PrehendTargets.cmake\")\n")
+install(FILES
+  "${CMAKE_CURRENT_BINARY_DIR}/PrehendConfig.cmake"
+  "${CMAKE_CURRENT_BINARY_DIR}/PrehendConfigVersion.cmake"
+  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/Prehend
+)

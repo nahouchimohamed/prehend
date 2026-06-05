@@ -18,6 +18,39 @@ struct Field {
   double max = 0.0;
   bool has_range = false;
   std::vector<std::string> enums;
+
+  static Field number(std::string path, bool required = true, bool ranged = false, double lo = 0, double hi = 0) {
+    Field f;
+    f.path = std::move(path);
+    f.type = FieldType::Number;
+    f.required = required;
+    f.has_range = ranged;
+    f.min = lo;
+    f.max = hi;
+    return f;
+  }
+  static Field string(std::string path, bool required = true, std::vector<std::string> enums = {}) {
+    Field f;
+    f.path = std::move(path);
+    f.type = FieldType::String;
+    f.required = required;
+    f.enums = std::move(enums);
+    return f;
+  }
+  static Field boolean(std::string path, bool required = false) {
+    Field f;
+    f.path = std::move(path);
+    f.type = FieldType::Bool;
+    f.required = required;
+    return f;
+  }
+  static Field array(std::string path, bool required = true) {
+    Field f;
+    f.path = std::move(path);
+    f.type = FieldType::Array;
+    f.required = required;
+    return f;
+  }
 };
 
 inline const nlohmann::json* at_pointer(const nlohmann::json& root, const std::string& path, std::string& err) {
