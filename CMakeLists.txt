@@ -90,6 +90,7 @@ target_include_directories(prehend_cli PRIVATE third_party)
 target_link_libraries(prehend_cli PRIVATE prehend_core)
 target_compile_options(prehend_cli PRIVATE -Wall -Wextra -Wpedantic)
 
+# Exported package: PrehendConfig.cmake
 include(GNUInstallDirs)
 install(TARGETS prehend_core prehend_cli
   EXPORT PrehendTargets
