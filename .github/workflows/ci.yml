@@ -1,4 +1,4 @@
-name: ci
+﻿name: ci
 
 on:
   push:
@@ -28,3 +28,24 @@ jobs:
         run: ctest --test-dir build-san --output-on-failure
         env:
           ASAN_OPTIONS: detect_leaks=0
+
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t prehend:ci .
+
+  consumer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure and install
+        run: |
+          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$PWD/prefix
+          cmake --build build -j 2
+          cmake --install build
+      - name: Build consumer
+        run: |
+          cmake -S examples/consumer -B build-consumer -DCMAKE_PREFIX_PATH=$PWD/prefix
+          cmake --build build-consumer -j 2
