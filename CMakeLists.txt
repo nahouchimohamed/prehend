@@ -77,6 +77,7 @@ add_executable(prehend_tests
   tests/test_telemetry.cpp
   tests/test_collision.cpp
   tests/test_collision_traj.cpp
+  tests/test_planner_approach.cpp
 )
 target_include_directories(prehend_tests PRIVATE third_party)
 target_link_libraries(prehend_tests PRIVATE prehend_core)
