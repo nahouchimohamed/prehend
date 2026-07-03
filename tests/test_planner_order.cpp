@@ -24,3 +24,6 @@ TEST_CASE("pick ordering by joint-space travel time with 2-opt") {
   CHECK(cost(order) <= cost(identity) + 1e-9);
   CHECK(cost(order) < cost(identity));
 }
+
+// ordering reduces cycle time on a seeded 40-item tray
+
