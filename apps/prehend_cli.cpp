@@ -1,8 +1,9 @@
-﻿#include "prehend/catalog/catalog.hpp"
+#include "prehend/catalog/catalog.hpp"
 #include "prehend/cell/homing.hpp"
 #include "prehend/cell/job.hpp"
 #include "prehend/kinematics/scara.hpp"
 #include "prehend/telemetry/telemetry.hpp"
+#include "prehend/svg/svg.hpp"
 #include "prehend/version.hpp"
 
 #include <fstream>
@@ -107,6 +108,14 @@ int main(int argc, char** argv) {
     for (auto& ir : sum.items) prehend::telemetry::write_cycle(tel, ir);
     std::cout << prehend::telemetry::summary_json(sum).dump(2) << "\n";
     return sum.failures ? 1 : 0;
+  }
+  if (cmd == "workspace") {
+    std::cout << prehend::svg::workspace_annulus(0.325, 0.275) << "\n";
+    return 0;
+  }
+  if (cmd == "selftest") {
+    std::cout << "ok " << prehend::version() << "\n";
+    return 0;
   }
   if (cmd == "calibrate") {
     std::cout << "calibrate: camera-robot and TCP helpers are library APIs; version "
