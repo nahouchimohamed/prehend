@@ -89,6 +89,7 @@ add_executable(prehend_tests
   tests/test_conveyor_predict.cpp
   tests/test_conveyor_intercept.cpp
   tests/test_conveyor_follow.cpp
+  tests/test_conveyor_job.cpp
 )
 target_include_directories(prehend_tests PRIVATE third_party)
 target_link_libraries(prehend_tests PRIVATE prehend_core)
