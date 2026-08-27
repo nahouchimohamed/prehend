@@ -93,6 +93,7 @@ add_executable(prehend_tests
   tests/test_conveyor_speed.cpp
   tests/test_following.cpp
   tests/test_precompute.cpp
+  tests/test_soak.cpp
 )
 target_include_directories(prehend_tests PRIVATE third_party)
 target_link_libraries(prehend_tests PRIVATE prehend_core)
