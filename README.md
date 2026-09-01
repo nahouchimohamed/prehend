@@ -1,4 +1,4 @@
-﻿# prehend
+# prehend
 
 SCARA pick-and-place cell controller for item restocking. **Simulation only** — no hardware drivers, not safety-certified.
 
@@ -21,6 +21,10 @@ Optional sanitizers: `-DPREHEND_SANITIZE=ON`.
 ./build/prehend_cli ik 0.4 0.2 0.1
 ./build/prehend_cli run --catalog config/catalog.json --job config/jobs/restock_demo.json --telemetry out.jsonl
 ```
+
+## Docs
+
+See docs/planning.md for planning, conveyor and visuals.
 
 ## License
 

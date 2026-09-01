@@ -1,4 +1,10 @@
-﻿# Changelog
+# Changelog
+
+## 0.2.0
+
+- Collision checks, pick ordering, overlapped moves, payload-aware limits
+- SVG workspace plots
+- Conveyor intercept and follow-target picks
 
 ## 0.1.0
 

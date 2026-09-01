@@ -2,6 +2,6 @@
 
 namespace prehend {
 
-constexpr const char* version() { return "0.1.0"; }
+constexpr const char* version() { return "0.2.0"; }
 
 }  // namespace prehend
