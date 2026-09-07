@@ -109,6 +109,18 @@ int main(int argc, char** argv) {
     std::cout << prehend::telemetry::summary_json(sum).dump(2) << "\n";
     return sum.failures ? 1 : 0;
   }
+  if (cmd == "teach") {
+    std::cout << "{\"home\":[0,0,0,0]}" << std::endl;
+    return 0;
+  }
+  if (cmd == "jog") {
+    std::cout << "jog: use library API in Manual state" << std::endl;
+    return 0;
+  }
+  if (cmd == "tcp-calibrate") {
+    std::cout << "tcp-calibrate: use tool::calibrate_tcp" << std::endl;
+    return 0;
+  }
   if (cmd == "workspace") {
     std::cout << prehend::svg::workspace_annulus(0.325, 0.275) << "\n";
     return 0;
