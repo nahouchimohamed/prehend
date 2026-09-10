@@ -96,6 +96,8 @@ add_executable(prehend_tests
   tests/test_soak.cpp
   tests/test_teach.cpp
   tests/test_jog.cpp
+  tests/test_home_offsets.cpp
+  tests/test_jog_guard.cpp
 )
 target_include_directories(prehend_tests PRIVATE third_party)
 target_link_libraries(prehend_tests PRIVATE prehend_core)

@@ -5,7 +5,7 @@
 namespace prehend {
 namespace cell {
 
-struct HomeOffsets {
+struct HomeOffsets {  // persist to JSON file
   double t1 = 0, t2 = 0, z = 0, t4 = 0;
 
   nlohmann::json to_json() const { return {{"t1", t1}, {"t2", t2}, {"z", z}, {"t4", t4}}; }
