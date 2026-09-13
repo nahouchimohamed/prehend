@@ -114,7 +114,7 @@ int main(int argc, char** argv) {
     return 0;
   }
   if (cmd == "jog") {
-    std::cout << "jog: use library API in Manual state" << std::endl;
+    std::cout << "jog: use library API while cell is Manual" << std::endl;
     return 0;
   }
   if (cmd == "tcp-calibrate") {
