@@ -12,3 +12,6 @@ TEST_CASE("jog respects joint limits and singularity guard") {
   CHECK(jog_step(q, {0, 0.5, 0, 0}, lim));
   CHECK(std::fabs(q.t2 - t2_before) <= 0.5 * 0.2 + 1e-9);
 }
+
+// singularity guard coverage
+
