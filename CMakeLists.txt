@@ -98,6 +98,12 @@ add_executable(prehend_tests
   tests/test_jog.cpp
   tests/test_home_offsets.cpp
   tests/test_jog_guard.cpp
+  tests/test_jobs_queue.cpp
+  tests/test_jobs_preempt.cpp
+  tests/test_jobs_recipe.cpp
+  tests/test_diagnostics.cpp
+  tests/test_diagnostics_store.cpp
+  tests/test_jobs_resume.cpp
 )
 target_include_directories(prehend_tests PRIVATE third_party)
 target_link_libraries(prehend_tests PRIVATE prehend_core)
