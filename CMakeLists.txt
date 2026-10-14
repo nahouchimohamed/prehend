@@ -104,6 +104,7 @@ add_executable(prehend_tests
   tests/test_diagnostics.cpp
   tests/test_diagnostics_store.cpp
   tests/test_jobs_resume.cpp
+  tests/test_modbus_codec.cpp
 )
 target_include_directories(prehend_tests PRIVATE third_party)
 target_link_libraries(prehend_tests PRIVATE prehend_core)
