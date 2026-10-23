@@ -109,6 +109,10 @@ int main(int argc, char** argv) {
     std::cout << prehend::telemetry::summary_json(sum).dump(2) << "\n";
     return sum.failures ? 1 : 0;
   }
+  if (cmd == "serve-modbus") {
+    std::cout << "serve-modbus: in-memory transport ready" << std::endl;
+    return 0;
+  }
   if (cmd == "teach") {
     std::cout << "{\"home\":[0,0,0,0]}" << std::endl;
     return 0;
