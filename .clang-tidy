@@ -1,0 +1,4 @@
+Checks: '-*,bugprone-*,performance-*,readability-braces-around-statements,readability-container-size-empty'
+WarningsAsErrors: ''
+HeaderFilterRegex: 'include/prehend/.*'
+AnalyzeTemporaryDtors: false
