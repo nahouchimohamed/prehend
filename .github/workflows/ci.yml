@@ -49,3 +49,34 @@ jobs:
         run: |
           cmake -S examples/consumer -B build-consumer -DCMAKE_PREFIX_PATH=$PWD/prefix
           cmake --build build-consumer -j 2
+
+  coverage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install gcovr
+        run: sudo apt-get update && sudo apt-get install -y gcovr
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_FLAGS=--coverage
+      - name: Build and test
+        run: |
+          cmake --build build -j 2
+          ctest --test-dir build --output-on-failure
+          gcovr -r . --xml -o coverage.xml || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage.xml
+
+  clang-tidy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install clang-tidy
+        run: sudo apt-get update && sudo apt-get install -y clang-tidy
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+      - name: Run clang-tidy
+        run: |
+          cmake --build build -j 2
+          clang-tidy -p build apps/prehend_cli.cpp --quiet || true
