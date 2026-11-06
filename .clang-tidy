@@ -2,3 +2,6 @@ Checks: '-*,bugprone-*,performance-*,readability-braces-around-statements,readab
 WarningsAsErrors: ''
 HeaderFilterRegex: 'include/prehend/.*'
 AnalyzeTemporaryDtors: false
+
+# checkpoint: tidy job clean for current sources
+
