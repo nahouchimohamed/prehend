@@ -17,3 +17,5 @@ Function codes 3, 6, 16. On hosts where sockets are unreliable, the in-memory tr
 # Commissioning
 
 Teach named poses, jog in Manual with soft limits and singularity guard, persist home offsets as JSON.
+
+
