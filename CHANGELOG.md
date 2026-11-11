@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- Teach/jog commissioning, job queue with preemption
+- Modbus codec and register map (in-memory transport)
+- Benchmark executable, coverage and clang-tidy CI
+
 ## 0.2.0
 
 - Collision checks, pick ordering, overlapped moves, payload-aware limits
