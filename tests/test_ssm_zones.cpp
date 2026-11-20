@@ -9,3 +9,5 @@ TEST_CASE("zone transitions never exceed the zone cap") {
     if (d < 600) CHECK(s.scale() == doctest::Approx(0.0));
   }
 }
+
+
