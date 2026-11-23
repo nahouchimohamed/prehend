@@ -111,6 +111,7 @@ add_executable(prehend_tests
   tests/test_ssm.cpp
   tests/test_ssm_collab.cpp
   tests/test_ssm_zones.cpp
+  tests/test_time_scale.cpp
 )
 target_include_directories(prehend_tests PRIVATE third_party)
 target_link_libraries(prehend_tests PRIVATE prehend_core)
