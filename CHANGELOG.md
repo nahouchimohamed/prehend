@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0
+
+- Speed and separation monitoring, collaborative caps
+- Trajectory time scaling, property tests, performance notes
+
 ## 0.3.0
 
 - Teach/jog commissioning, job queue with preemption
