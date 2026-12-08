@@ -11,6 +11,7 @@ add_library(prehend_core
   src/version.cpp
 )
 add_library(prehend::core ALIAS prehend_core)
+set_target_properties(prehend_core PROPERTIES EXPORT_NAME core)
 target_include_directories(prehend_core
   PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
