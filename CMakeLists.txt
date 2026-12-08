@@ -148,7 +148,7 @@ write_basic_package_version_file(
   VERSION ${PROJECT_VERSION}
   COMPATIBILITY SameMajorVersion
 )
-file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/PrehendConfig.cmake" "include(\"${CMAKE_CURRENT_LIST_DIR}/PrehendTargets.cmake\")\n")
+file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/PrehendConfig.cmake" "include(\"\${CMAKE_CURRENT_LIST_DIR}/PrehendTargets.cmake\")\n")
 install(FILES
   "${CMAKE_CURRENT_BINARY_DIR}/PrehendConfig.cmake"
   "${CMAKE_CURRENT_BINARY_DIR}/PrehendConfigVersion.cmake"
