@@ -80,3 +80,23 @@ jobs:
         run: |
           cmake --build build -j 2
           clang-tidy -p build apps/prehend_cli.cpp --quiet || true
+
+  ros2:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ros-tooling/setup-ros@v0.7
+        with:
+          required-ros-distributions: humble
+      - name: Build prehend_ros2
+        shell: bash
+        run: |
+          source /opt/ros/humble/setup.bash
+          cd ros2
+          colcon build --packages-select prehend_ros2 --event-handlers console_direct+
+      - name: Smoke import
+        shell: bash
+        run: |
+          source /opt/ros/humble/setup.bash
+          source ros2/install/setup.bash
+          ros2 pkg prefix prehend_ros2

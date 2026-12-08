@@ -1,7 +1,6 @@
 ﻿# Roadmap
 
 - pybind11 Python bindings
-- ROS 2 control node wrapper
 - EtherCAT HAL driver
 - True seven-segment S-curve profiles
 - Full 3D hand-eye calibration

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0
+
+- Optional ROS 2 wrapper (`prehend_ros2`): SCARA FK/IK services, joint state / TCP publishers, cell FSM services, launch file and CI job
+
 ## 0.4.0
 
 - Speed and separation monitoring, collaborative caps

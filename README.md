@@ -24,7 +24,18 @@ Optional sanitizers: `-DPREHEND_SANITIZE=ON`.
 
 ## Docs
 
-See docs/planning.md for planning, conveyor and visuals.
+See `docs/planning.md` for planning, conveyor and visuals. See `docs/ros2.md` for the optional ROS 2 wrapper.
+
+## ROS 2 (optional)
+
+The core library does not require ROS 2. An ament package lives under `ros2/prehend_ros2` (Humble):
+
+```bash
+cd ros2
+colcon build --packages-select prehend_ros2
+source install/setup.bash
+ros2 launch prehend_ros2 sim.launch.py
+```
 
 ## License
 
